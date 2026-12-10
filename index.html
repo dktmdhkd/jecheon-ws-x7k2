@@ -349,6 +349,13 @@ i.no{width:23px;height:23px;font-size:12.5px}
 @media(max-width:760px){.blk.stay .tt{font-size:17.5px}.blk.stay.sm .tt{font-size:16px}.blk.stay.xs .tt{font-size:14.5px}
 .blk.stay small{font-size:15px}.blk.stay.sm small{font-size:14px}.blk.stay.xs small{font-size:13px}.blk.stay .tt .pn{font-size:12.5px}.hl span{font-size:13.5px}}
 .blk.stay:not(.sm):not(.xs) b{align-items:flex-start}.blk.stay:not(.sm):not(.xs) b i.no{margin-top:2px}
+
+/* 높이가 낮은 블록(md): 장소명은 같은 줄에 작게, 주소는 숨겨 글자가 잘리지 않게 */
+.blk.stay.md .tt{font-size:16.5px}.blk.stay.md .tt .pn{display:inline;font-size:12px;margin:0 0 0 4px}.blk.stay.md .tt .pn i{display:inline}
+.blk.stay.md small{font-size:14.5px}.blk.stay.md .ad{display:none}
+@media(max-width:760px){.blk.stay.md .tt{font-size:15.5px}.blk.stay.md small{font-size:13.5px}}
+.blk.stay.md{padding-top:3px;padding-bottom:3px}.blk.stay.md.nar .tt .pn{display:none}
+@media(max-width:760px){.blk.stay.nar .tt{font-size:13.5px;line-height:1.2}.blk.stay.nar small{font-size:12px;white-space:nowrap}.blk.stay.nar b{gap:5px}.blk.stay.nar b i.no{width:20px;height:20px;font-size:11px}.blk.stay.nar:not(.sm):not(.xs):not(.ex) .tx{padding-right:0}.blk.stay.nar:not(.sm):not(.xs)::after{display:none}}
 </style></head><body>
 <header class="hero" id="hero"><svg class="sc" viewBox="0 0 1600 300" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
 <defs>
@@ -1028,7 +1035,7 @@ function xpHTML(r){
  return''}
 function blk(r){
  const top=r._y0,h=Math.max(r._y1-r._y0,6),lw=r._w<100?`left:${r._l}%;width:calc(${r._w}% - 4px);right:auto;`:'',st=`top:${top}px;height:${h}px;${lw}`;
- const sz=OPEN===r._id?'':h<30?' xs':h<50?' sm':'';const nar=r._w<100?' nar':'';
+ const sz=OPEN===r._id?'':h<30?' xs':h<50?' sm':h<100?' md':'';const nar=r._w<100?' nar':'';
  const w=r.w&&r.w.length?' bad':'';const ex0=OPEN===r._id;const time=`${m2(r.t0)}–${m2(r.t1)}`;const ad=t=>(h>=90&&t&&OPEN!==r._id)?`<small class="ad">📍 ${esc(t)}</small>`:'';const wkl=q=>(h>=112&&q&&q.wf&&OPEN!==r._id)?`<small class="ad">🚶 ${esc(q.wf)}에서 ${q.wm}m · 약 ${q.wt}분</small>`:'';
  if(r.k==='mv')return `<div class="blk mv" style="${st}" title="${esc(time+' '+r.txt)}">${h>=17?esc(r.txt)+' · '+(r.t1-r.t0)+'분':''}</div>`;
  if(r.k==='free')return `<div class="blk free" style="${st}">${h>=17?esc(r.txt):''}</div>`;
