@@ -339,6 +339,16 @@ i.no{width:23px;height:23px;font-size:12.5px}
 @media(max-width:900px){.top{position:static}.fmap{top:0!important;padding:4px 8px 2px}
 .fmap .map{min-height:0!important;height:clamp(140px,24vh,200px)!important}
 .fmap .fleg,.fmap .mlg{display:none}}
+
+/* 항목명(점심·카페·산책)은 크게, 장소명은 작게 아래로 / 시간은 크게 */
+.blk.stay .tt .pn{display:block;font-size:13px;font-weight:600;line-height:1.3;margin-top:1px;opacity:.82}.blk.stay .tt .pn i{display:none;font-style:normal}
+.blk.stay.sm .tt .pn,.blk.stay.xs .tt .pn{display:inline;font-size:12px;margin:0 0 0 4px}.blk.stay.sm .tt .pn i,.blk.stay.xs .tt .pn i{display:inline}
+.blk.stay .tt{font-size:19px}.blk.stay.sm .tt{font-size:17px}.blk.stay.xs .tt{font-size:15px}
+.blk.stay small{font-size:16px;font-weight:800;opacity:1}.blk.stay.sm small{font-size:15px}.blk.stay.xs small{font-size:14px}
+.hl span{font-size:15px;font-weight:700}
+@media(max-width:760px){.blk.stay .tt{font-size:17.5px}.blk.stay.sm .tt{font-size:16px}.blk.stay.xs .tt{font-size:14.5px}
+.blk.stay small{font-size:15px}.blk.stay.sm small{font-size:14px}.blk.stay.xs small{font-size:13px}.blk.stay .tt .pn{font-size:12.5px}.hl span{font-size:13.5px}}
+.blk.stay:not(.sm):not(.xs) b{align-items:flex-start}.blk.stay:not(.sm):not(.xs) b i.no{margin-top:2px}
 </style></head><body>
 <header class="hero" id="hero"><svg class="sc" viewBox="0 0 1600 300" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
 <defs>
@@ -1028,7 +1038,7 @@ function blk(r){
  const pin=r.pin?`<input type="time" data-k="pin" value="${S.pin}" aria-label="저녁 시작 시각">`:'';
  const can=r.place||r.adj||r.pin,ex=can&&OPEN===r._id;
  const dp=can?` data-ex="${r._id}" tabindex="0" role="button" aria-expanded="${!!ex}"`:'';
- return `<div class="blk stay ${CAT[r.key]||''}${w}${ex?' ex':''}${sz}${nar}" style="${st}"${dp}${r.place?` data-pl="${r.place.id}"`:''}${r.no?` data-no="${r.no}"`:''}><div class="tx"><b>${nb(r)}<span class="tt">${r.w.length?'⚠ ':''}${esc(r.label)}${r.place?' · '+esc(r.place.n):''}</span>${r.place&&r.place.pl?'<em class="stt">운영 예정</em>':''}</b><small>${time}</small>${ad(r.place&&adr(r.place))}${wkl(r.place)}</div><div class="ctl">${pin}${adj}</div>${ex?xpHTML(r):''}</div>`}
+ return `<div class="blk stay ${CAT[r.key]||''}${w}${ex?' ex':''}${sz}${nar}" style="${st}"${dp}${r.place?` data-pl="${r.place.id}"`:''}${r.no?` data-no="${r.no}"`:''}><div class="tx"><b>${nb(r)}<span class="tt">${r.w.length?'⚠ ':''}${esc(r.label)}${r.place?'<span class="pn"><i>· </i>'+esc(r.place.n)+'</span>':''}</span>${r.place&&r.place.pl?'<em class="stt">운영 예정</em>':''}</b><small>${time}</small>${ad(r.place&&adr(r.place))}${wkl(r.place)}</div><div class="ctl">${pin}${adj}</div>${ex?xpHTML(r):''}</div>`}
 function dayHTML(title,A,p,di){
  A.forEach(r=>{if(r.k!=='ev')r._id=p+'|'+di+'|'+(r.key||'')});
  {const L=A.filter(r=>r.k==='stay'||r.k==='drv'||r.k==='ev').sort((a,b)=>a.t0-b.t0||b.t1-a.t1);let grp=[],end=-1;const fl=()=>{const n=Math.max(...grp.map(r=>r._c))+1;grp.forEach(r=>{r._w=100/n;r._l=r._c*100/n})};
