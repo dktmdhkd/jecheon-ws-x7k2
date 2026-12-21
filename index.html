@@ -961,6 +961,7 @@ let S=JSON.parse(JSON.stringify(DEF));if(SAVED)Object.assign(S,JSON.parse(JSON.s
 try{let o=JSON.parse(localStorage.getItem('jc-ws-v04')||'null');
  if(!o&&!SAVED){const v2=localStorage.getItem('jc-ws-v02');if(v2)o=Object.assign(JSON.parse(v2),{_base:BASE})}
  if(o&&o._base===BASE)Object.assign(S,o);else if(o){if(o.cm)S.cm=o.cm;if(o.cars)S.cars=o.cars}}catch(e){}
+if(SAVED&&Array.isArray(SAVED.cars)&&JSON.stringify(S.cars)===JSON.stringify(DEF.cars))S.cars=JSON.parse(JSON.stringify(SAVED.cars));/* 브라우저에 남은 손대지 않은 기본 차량표가 파일 배정을 덮지 않게 */
 delete S._stamp;delete S._base;
 ['lunch','ucafe','dinner','lunch2','cf3'].forEach(k=>{if(S[k]&&!get(S[k]))S[k]=DEF[k]});
 if(S.opt2!==2)S.opt2=1;/* 2일차 옵션: 1=체크아웃→점심(기본), 2=제천 도심 시장·겨울축제(v0.6) */
